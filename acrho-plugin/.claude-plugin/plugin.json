@@ -1,7 +1,7 @@
 {
   "name": "acrho",
   "displayName": "ACRHO Challenge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Consulter le challenge de courses sur route de l'ACRHO : saisons, courses, classements, résultats et suivi personnel.",
   "author": { "name": "Vincent Hullaert" },
   "license": "MIT",
