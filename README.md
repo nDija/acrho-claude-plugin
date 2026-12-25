@@ -1,6 +1,6 @@
 # ACRHO Challenge pour Claude
 
-Plugin permettant de consulter depuis Claude le challenge de courses sur route de l'ACRHO : saisons, courses, classements, résultats, statistiques et suivi personnel. Projet non officiel ; le site officiel est [acrho.org](https://acrho.org).
+Plugin permettant de consulter depuis Claude le challenge de courses sur route de l'ACRHO : saisons, courses, classements, résultats, statistiques et suivi personnel. Projet non officiel ; le site officiel est [acrho.run](https://acrho.run).
 
 ## Installation
 
