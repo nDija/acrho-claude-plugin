@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "acrho": {
+      "type": "http",
+      "url": "https://acrho.run/mcp",
+      "headers": { "X-API-Key": "${ACRHO_API_KEY:-}" }
+    }
+  }
+}

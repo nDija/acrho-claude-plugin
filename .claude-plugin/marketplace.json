@@ -1,0 +1,8 @@
+{
+  "name": "acrho",
+  "description": "Plugins pour le challenge de courses sur route de l'ACRHO.",
+  "owner": { "name": "Vincent Hullaert" },
+  "plugins": [
+    { "name": "acrho", "source": "./acrho-plugin", "description": "Challenge de courses sur route de l'ACRHO dans Claude." }
+  ]
+}

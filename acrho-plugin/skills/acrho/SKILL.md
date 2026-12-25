@@ -1,0 +1,27 @@
+---
+name: acrho
+description: Challenge de courses sur route de l'ACRHO (acrho.run). À utiliser pour les courses, le calendrier, les classements, les résultats, les catégories, les statistiques, ou « mes résultats », « mon classement », « mon VDOT ».
+---
+
+# ACRHO
+
+Utilise les outils du serveur MCP ACRHO (lecture seule). Réponds dans la langue de l'utilisateur.
+
+## Identifiants
+- La plupart des outils prennent une année (`year`).
+- `my_vdot` et `my_achievements` prennent un `seasonId`, pas une année : appelle d'abord `seasons` et reprends l'`id` de l'année voulue.
+- `results` prend un `routeId`. Ce n'est pas forcément l'`id` de course renvoyé par `races` : ne devine pas. Si l'identifiant de parcours est inconnu, dis-le.
+- `runner` prend un `runnerId`. Il n'existe pas de recherche par nom.
+
+## Saison par défaut
+L'année en cours peut être une saison ouverte sans résultats (début d'année, intersaison). Dans ce cas, propose la dernière saison clôturée et précise laquelle tu utilises.
+
+## Limites
+- `standings` donne le top 10 et le total ; `results` donne le top 20 et le total. Ne présente pas ces extraits comme complets.
+- Une course `CANCELLED` n'a pas eu lieu : exclus-la des totaux.
+
+## Données personnelles
+Les outils `my_*` exigent une clé API. En cas d'échec d'authentification, indique qu'il faut configurer la clé dans le connecteur. Ne demande jamais à l'utilisateur de la coller dans la conversation.
+
+## Présentation
+Tableaux courts pour les classements, distances en km, dates au format français. Pour un bilan de saison : participations, rang, points, puis évolution.
