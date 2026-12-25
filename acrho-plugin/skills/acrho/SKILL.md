@@ -10,7 +10,7 @@ Utilise les outils du serveur MCP ACRHO (lecture seule). Réponds dans la langue
 ## Identifiants
 - La plupart des outils prennent une année (`year`).
 - `my_vdot` et `my_achievements` prennent un `seasonId`, pas une année : appelle d'abord `seasons` et reprends l'`id` de l'année voulue.
-- `results` prend un `routeId`. Ce n'est pas forcément l'`id` de course renvoyé par `races` : ne devine pas. Si l'identifiant de parcours est inconnu, dis-le.
+- `results` prend un `routeId` : appelle `races` pour l'année et reprends `routes[].routeId` (pas l'`id` de la course). Une course peut avoir plusieurs parcours.
 - `runner` prend un `runnerId`. Il n'existe pas de recherche par nom.
 
 ## Saison par défaut
