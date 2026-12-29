@@ -1,6 +1,6 @@
 ---
 name: acrho-badges
-description: Générer une planche PNG des badges ACRHO débloqués à partir d'une sortie my_achievements (rendu cross-platform : Python/Pillow, ou PowerShell sous Windows).
+description: Générer une planche PNG des badges ACRHO débloqués à partir d'une sortie my_achievements (rendu cross-platform avec Python/Pillow).
 ---
 
 # Afficher une planche de badges
@@ -10,8 +10,8 @@ Quand l'utilisateur demande ses succès/badges (ex. « mes badges 2012 », « un
 1. Récupère la sortie `my_achievements` (avec le `seasonId` de l'année) : elle contient `items[]` avec `imageUrl`, `title`, `unlocked`, `condition`, `progress`/`target`.
 2. Écris cette sortie dans un JSON (ex. `badges.json`).
 3. Génère la planche PNG :
-   - **Cross-platform** (Windows/macOS/Linux) : `python3 render-badges.py badges.json badges.png` (nécessite Python 3 + Pillow>=10 : `pip install Pillow`).
-   - **Windows** (alternative) : `render-badges.ps1 badges.json badges.png` (PowerShell + System.Drawing).
+   - `python3 "<dossier de ce skill>/scripts/render-badges.py" badges.json badges.png` (Windows, macOS, Linux ; nécessite Python 3 et Pillow>=10 : `pip install Pillow`).
+   - Le script est dans le sous-dossier `scripts/` du skill : utilise son chemin complet, et écris les fichiers `badges.*` dans le dossier de travail.
 4. Affiche/attache le PNG généré. Si une image est indisponible, le script continue et signale les titres manquants ; il ne prend que les `unlocked == true`.
 
 Notes :
