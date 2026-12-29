@@ -24,7 +24,7 @@ L'année en cours peut être une saison ouverte sans résultats (début d'année
 ## Données personnelles
 Les outils `my_*` exigent une authentification : OAuth (à privilégier) ou clé API, avec un compte lié à un coureur. En cas d'échec, invite l'utilisateur à connecter le serveur ou à vérifier sa clé. Ne demande jamais à l'utilisateur de coller une clé dans la conversation.
 
-`my_achievements` prend un `seasonId` (seulement les badges de cette saison). Chaque badge renvoyé contient : `imageUrl` + `thumbnailUrl` (l'image), `title`/`description`/`code`/`group` (le nom), et `condition` + `progress`/`target` + `unlocked` (+ `unlockedAt`/`earnedAtRaceId`) (la condition et la progression). Affiche l'image (via `imageUrl`, tel quel), le nom, et la condition avec la progression (« Terminer X courses (Y/Z) », gagné ou non). N'invente pas d'image. Beaucoup de badges : possibilité de préparer une planche unique en assemblant les images.
+`my_achievements` prend un `seasonId` (seulement les badges de cette saison). Chaque badge renvoyé contient : `imageUrl` + `thumbnailUrl` (l'image), `title`/`description`/`code`/`group` (le nom), et `condition` + `progress`/`target` + `unlocked` (+ `unlockedAt`/`earnedAtRaceId`) (la condition et la progression). Affiche l'image (via `imageUrl`, tel quel), le nom, et la condition avec la progression (« Terminer X courses (Y/Z) », gagné ou non). N'invente pas d'image. Beaucoup de badges : possibilité de préparer une planche unique en assemblant les images. Pour afficher une planche locale, suivez le skill `acrho-badges` du plugin.
 
 ## Présentation
 Tableaux courts pour les classements, distances en km, dates au format français. Pour un bilan de saison : participations, rang, points, puis évolution.
