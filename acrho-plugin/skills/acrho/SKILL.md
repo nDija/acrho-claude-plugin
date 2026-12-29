@@ -11,17 +11,20 @@ Utilise les outils du serveur MCP ACRHO (lecture seule). Réponds dans la langue
 - La plupart des outils prennent une année (`year`).
 - `my_vdot` et `my_achievements` prennent un `seasonId`, pas une année : appelle d'abord `seasons` et reprends l'`id` de l'année voulue.
 - `results` prend un `routeId` (ou un `raceId`, qui résout vers le parcours de challenge) : appelle `races` pour l'année et reprends `routes[].routeId` (pas l'`id` de la course). Une course peut avoir plusieurs parcours.
-- `runner` prend un `runnerId`. Il n'existe pas de recherche par nom ; si le coureur n'est pas classé, les champs sont `null` (pas d'erreur).
+- `runner` prend un `runnerId`. Il n'existe pas de recherche par nom, et la réponse ne contient pas le nom du coureur ; si le coureur n'est pas classé, les champs sont `null` (pas d'erreur).
 
 ## Saison par défaut
 L'année en cours peut être une saison ouverte sans résultats (début d'année, intersaison). Dans ce cas, propose la dernière saison clôturée et précise laquelle tu utilises.
 
 ## Limites
 - `standings` donne le top 10 et le total ; `results` donne le top 20 et le total. Ne présente pas ces extraits comme complets.
+- `provisional: true` signifie que le classement ou les points sont provisoires : signale-le.
 - Une course `CANCELLED` n'a pas eu lieu : exclus-la des totaux.
 
 ## Données personnelles
-Les outils `my_*` exigent une clé API. En cas d'échec d'authentification, indique qu'il faut configurer la clé dans le connecteur. Ne demande jamais à l'utilisateur de la coller dans la conversation.
+Les outils `my_*` exigent une authentification : OAuth (à privilégier) ou clé API, avec un compte lié à un coureur. En cas d'échec, invite l'utilisateur à connecter le serveur ou à vérifier sa clé. Ne demande jamais à l'utilisateur de coller une clé dans la conversation.
+
+`my_achievements` peut fournir `imageUrl` et `thumbnailUrl` : utilise ces adresses telles quelles, sans en inventer.
 
 ## Présentation
 Tableaux courts pour les classements, distances en km, dates au format français. Pour un bilan de saison : participations, rang, points, puis évolution.
