@@ -24,10 +24,16 @@ def load_data(path):
         data = json.loads(data["content"][0]["text"])
     return data
 
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+
 def fetch_image(url):
     u = urllib.parse.urlparse(url)
     if u.scheme != "https" or u.hostname != "acrho.run":
         raise ValueError("URL non prise en charge")
+    # Vignette embarquée dans le plugin : évite un accès réseau à acrho.run.
+    local = ASSETS / Path(u.path).name
+    if local.is_file():
+        return Image.open(local).convert("RGBA")
     with urllib.request.urlopen(url, timeout=30) as r:
         return Image.open(BytesIO(r.read())).convert("RGBA")
 

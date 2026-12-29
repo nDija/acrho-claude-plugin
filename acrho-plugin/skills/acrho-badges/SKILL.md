@@ -16,4 +16,5 @@ Quand l'utilisateur demande ses succès/badges (ex. « mes badges 2012 », « un
 
 Notes :
 - Les images doivent être des URLs `https` sur `acrho.run` (sinon ignorées).
+- Les vignettes des badges, cachés compris, sont embarquées dans `assets/` : le script les lit en local et ne télécharge que celles des nouveaux badges. Ne liste ni ne montre les badges cachés tant qu’ils ne sont pas débloqués.
 - Le rendu est une planche PNG locale ; si tu préfères, affiche les badges inline via `imageUrl` sans PNG.
